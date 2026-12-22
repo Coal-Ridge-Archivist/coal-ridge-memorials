@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5b3b60">
+<meta name="description" content="Coal Ridge Memorials — a fictional community memorial archive.">
+<title>Coal Ridge Memorials</title>
+<style>
+:root{color-scheme:light;--page:#f2f0ed;--paper:#fdfcfa;--stone:#eae7e1;--ink:#494547;--muted:#71696a;--plum:#5b3b60;--line:#d6d0cb;--rule:#c4bdb7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);font:16px/1.65 Georgia,"Times New Roman",serif;color:var(--ink)}
+a{color:var(--plum);text-underline-offset:3px}
+a:hover{text-decoration:underline;color:#3f2545}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
+button,input,select{font:14px Arial,sans-serif;color:var(--ink)}
+button,select{cursor:pointer}
+svg{display:block}
+.site-header{background:var(--paper);border-bottom:3px solid var(--plum)}
+.header-inner{max-width:1060px;margin:auto;padding:23px 25px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.brand{display:flex;align-items:center;gap:17px;color:var(--ink);text-decoration:none!important;min-width:0}
+.brand-sprig{width:40px;height:58px;flex:none;color:var(--plum)}
+.brand-title{display:block;font-size:clamp(25px,3.3vw,34px);line-height:1.17}
+.brand-location{display:block;color:var(--muted);font-size:14px;margin-top:3px}
+.top-nav{display:flex;align-items:center;gap:17px;font:14px Arial,sans-serif;white-space:nowrap}
+.top-nav a{text-decoration:none}
+.top-nav a[aria-current=page]{font-weight:bold;text-decoration:underline}
+.nav-sep{color:#b4aaa7}
+.wrap{max-width:1060px;padding:26px 25px 0;margin:0 auto}
+.welcome{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--stone);padding:27px 31px 28px;isolation:isolate}
+.welcome h1{font-weight:normal;font-size:36px;line-height:1.15;margin:0 0 5px}
+.welcome p{font-size:17px;margin:0;color:var(--muted)}
+.banner-sprig{position:absolute;right:49px;top:8px;width:138px;height:146px;z-index:-1;color:#8e7d8b;opacity:.8}
+.search-box{background:var(--paper);border:1px solid var(--line);border-top:0;padding:17px 20px;display:flex;align-items:flex-end;gap:12px}
+.field{flex:1;min-width:80px}
+.field-year{flex:0 1 180px}
+.field label,.sort-control label{display:block;font:12px/1.4 Arial,sans-serif;color:var(--muted);margin:0 0 5px}
+input,select{width:100%;height:40px;background:white;border:1px solid var(--rule);border-radius:2px;padding:0 11px}
+.primary-button{height:40px;border:1px solid var(--plum);border-radius:2px;background:var(--plum);color:#fff;padding:0 23px;font-weight:bold}
+.primary-button:hover{background:#49304e}
+.directory{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:29px;margin-top:28px;align-items:start}
+.section-heading{margin:0 0 12px;font-size:25px;font-weight:normal;line-height:1.25}
+.directory-intro{margin:0 0 12px;color:var(--muted);font-size:14px}
+.group-title{margin:18px 0 0;padding:7px 12px;background:var(--stone);border:1px solid var(--line);font-size:17px;font-weight:normal;color:var(--ink)}
+.record-list{list-style:none;padding:0;margin:0;background:var(--paper);border:1px solid var(--line);border-top:0}
+.record{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:15px;align-items:center;padding:13px 15px;border-bottom:1px solid var(--line)}
+.record:last-child{border-bottom:0}
+.silhouette{width:52px;height:61px;border:1px solid #c9c2bd;background:#ded9d4;color:#aaa1a0;padding:4px}
+.record-name{font-weight:normal;font-size:18px;line-height:1.2;display:inline-block;text-decoration:none;overflow-wrap:anywhere}
+.record-meta{display:block;font-size:14px;line-height:1.45;margin-top:4px;color:var(--muted)}
+.record-link{font:12px/1.4 Arial,sans-serif;white-space:nowrap}
+.sidebar{background:var(--paper);border:1px solid var(--line)}
+.sidebar h2{background:var(--stone);font-weight:normal;font-size:19px;line-height:1.25;padding:13px 15px;margin:0;border-bottom:1px solid var(--line)}
+.sidebar ul{list-style:none;padding:3px 15px 9px;margin:0}
+.sidebar li{border-bottom:1px solid #e8e3de}
+.sidebar li:last-child{border-bottom:0}
+.sidebar a{display:block;padding:9px 2px;text-decoration:none;font-size:15px}
+.sidebar a:hover{text-decoration:underline}
+.sidebar a[aria-current=page]{font-weight:bold;text-decoration:underline}
+.archive-controls{background:var(--paper);border:1px solid var(--line);padding:11px 14px;margin:13px 0 17px}
+.az{display:flex;flex-wrap:wrap;gap:2px 2px;margin:0 0 12px;align-items:center}
+.az a{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:28px;text-align:center;font:13px Arial,sans-serif;text-decoration:none;border:1px solid transparent}
+.az a:hover,.az a[aria-current=page]{border-color:var(--line);background:var(--stone)}
+.az a[aria-current=page]{color:var(--plum);font-weight:bold;border-color:var(--plum)}
+.az a:first-child{min-width:36px;margin-right:2px}
+.archive-meta{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+.sort-control{width:154px}
+.sort-control select{height:34px}
+.list-empty{padding:25px;border:1px solid var(--line);background:var(--paper)}
+.list-empty p{margin:0 0 12px}
+.archive-result-group .group-title{margin-top:12px}
+.back-link{display:inline-block;font:13px Arial,sans-serif;margin:1px 0 18px}
+.memorial-wrap{max-width:940px;margin:0 auto}
+.memorial{border:1px solid var(--rule);background:var(--paper)}
+.memorial-top{padding:10px 20px;background:#e3ded9;border-bottom:1px solid var(--line);text-align:center;font-size:17px;font-style:italic}
+.memorial-heading{text-align:center;padding:23px 23px 16px}
+.memorial-heading h1{font-size:clamp(27px,4vw,37px);line-height:1.2;font-weight:normal;margin:0 0 6px;overflow-wrap:anywhere}
+.memorial-heading h1 a{color:var(--plum)}
+.memorial-heading p{color:var(--muted);font-size:16px;margin:0}
+.memorial-body{margin:0 28px;border-top:1px solid var(--rule);padding:26px 0 24px;display:flow-root}
+.memorial-photo{width:172px;aspect-ratio:4/5;float:left;margin:0 24px 12px 0;padding:5px;background:var(--page);border:1px solid #c0b8b3;object-fit:cover}
+.memorial-body p{margin:0 0 16px;font-size:17px;line-height:1.65}
+.memorial-body p:last-child{margin:0}
+.memorial-credit{clear:both;border-top:1px solid var(--line);margin:0 28px;padding:18px 12px 21px;text-align:center;font-size:13px;color:var(--muted)}
+.memorial-credit p{margin:0 0 5px;font-style:italic}
+.memorial-credit span{font-size:12px}
+.error-page{max-width:750px;margin:8px auto 0;border:1px solid var(--line);background:var(--paper);padding:39px 30px;text-align:center}
+.error-page h1{font-size:29px;font-weight:normal;margin:0 0 10px;color:var(--plum)}
+.error-page p{margin:0 0 16px}
+.error-page a{display:inline-block;margin-top:5px}
+.site-footer{max-width:1060px;margin:36px auto 0;padding:16px 25px 20px;text-align:center;color:var(--muted);font-size:13px}
+.footer-inner{border-top:1px solid var(--line);padding-top:17px}
+.footer-note{display:block;margin-top:3px;font:10px/1.5 Arial,sans-serif;color:#817b79}
+@media(max-width:760px){.header-inner{padding:16px 19px;flex-wrap:wrap;gap:13px}.top-nav{margin-left:57px;gap:12px;font-size:13px}.brand-sprig{width:34px;height:49px}.wrap{padding:20px 17px 0}.directory{grid-template-columns:1fr;gap:20px;margin-top:23px}.sidebar ul{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}.banner-sprig{right:12px;opacity:.38}.welcome{padding:24px 20px}.welcome h1{font-size:30px}.welcome p{max-width:80%}.search-box{padding:14px}.memorial-body{margin:0 22px}.memorial-credit{margin:0 22px}.memorial-photo{width:145px;margin-right:19px}}
+@media(max-width:460px){.top-nav{margin-left:0;justify-content:space-between;width:100%;border-top:1px solid var(--line);padding-top:12px}.header-inner{padding:17px 14px 12px}.brand{gap:12px}.brand-title{font-size:25px}.wrap{padding:16px 12px 0}.welcome h1{font-size:29px}.welcome p{font-size:15px;max-width:90%}.banner-sprig{right:3px;width:100px}.search-box{flex-wrap:wrap;gap:9px}.field{flex:1 1 100%}.field-year{flex:1 1 110px}.primary-button{flex:0 0 100px}.section-heading{font-size:23px}.record{grid-template-columns:43px minmax(0,1fr);gap:6px 12px;padding:12px}.silhouette{width:43px;height:51px;grid-row:span 2}.record-name{font-size:17px}.record-meta{font-size:13px}.record-link{grid-column:2;font-size:11px}.archive-controls{padding:10px}.archive-meta{align-items:center}.sort-control{width:135px}.memorial-body{margin:0 18px;padding-top:20px}.memorial-photo{width:min(180px,64%);float:none;display:block;margin:0 auto 20px}.memorial-body p{font-size:16px}.memorial-heading{padding:19px 15px 15px}.memorial-heading p{font-size:15px}.memorial-credit{margin:0 18px}.site-footer{margin-top:25px;padding:12px 15px 16px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Coal Ridge Memorials home">
+      <svg class="brand-sprig" viewBox="0 0 56 77" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 72 Q35 39 38 7 M23 50 Q1 49 1 26 Q22 25 23 50 M31 35 Q54 32 53 12 Q37 12 31 35 M15 61 Q0 60 0 44 Q16 44 15 61 M37 16 Q21 16 21 1 Q40 1 37 16 M26 45 Q49 47 53 29 Q35 29 26 45"/></svg>
+      <span><span class="brand-title">Coal Ridge Memorials</span><span class="brand-location">Coal Ridge, Ohio</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a id="nav-home" href="index.html">Obituaries</a><span class="nav-sep" aria-hidden="true">|</span>
+      <a id="nav-archive" href="index.html?view=archive">Archives</a><span class="nav-sep" aria-hidden="true">|</span>
+      <a id="nav-contact" href="index.html?view=unavailable&amp;from=contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<noscript><p style="text-align:center">Please enable JavaScript to view the memorial records.</p></noscript>
+<footer class="site-footer"><div class="footer-inner">© 2026 Coal Ridge Memorials<span class="footer-note">A fictional community archive from the world of Coal Ridge.</span></div></footer>
+
+<!--
+  EDITING GUIDE:
+  The records below use: Name | Birth year | Death year | Age | Surname | Memorial ID
+  Add a row or change a name/year/age here; keep the pipes.
+  Surname is used for A–Z archive browsing. Leave Memorial ID blank for unavailable pages.
+  To add a published character link, scroll to BOT LINKS below.
+-->
+<script type="text/plain" id="memorial-records">
+Charlene Hoover | 1940 | 2025 | 85 | Hoover |
+Garrett J. Holmes II | 1947 | 2025 | 78 | Holmes |
+Alexei Marvin | 2000 | 2026 | 26 | Marvin |
+Jackie Greene | 1988 | 2026 | 38 | Greene |
+Henrietta Gardner | 1935 | 2026 | 91 | Gardner |
+Maya Caudill | 2010 | 2026 | 16 | Caudill |
+Marvin Holmes | 1939 | 2026 | 87 | Holmes |
+Kyle Murphy | 1951 | 2025 | 74 | Murphy |
+Florence Dale | 1946 | 2024 | 78 | Dale |
+Frankie “Vox” Price | 1997 | 2023 | 26 | Price | frankie
+Akihiro Mizuno | 1998 | 2023 | 25 | Mizuno |
+Genevieve Bills | 1988 | 2022 | 34 | Bills |
+Dennis McCall | 1961 | 2021 | 60 | McCall |
+Evelyn Bennett | 1937 | 2019 | 82 | Bennett |
+Russell Hensley | 1954 | 2017 | 63 | Hensley |
+Sylvia Caldwell | 1942 | 2014 | 72 | Caldwell |
+Margaret “Margie” Thompson | 1991 | 2012 | 21 | Thompson | margie
+Margery Housten | 1973 | 2011 | 38 | Housten |
+Leonard Bishop | 1929 | 2010 | 81 | Bishop |
+Warren Beckett | 1948 | 2009 | 61 | Beckett |
+Rosemary Fletcher | 1932 | 2006 | 74 | Fletcher |
+Kal Park | 1982 | 2004 | 22 | Park | kal
+Julia “Jules” Whitlock | 1982 | 2004 | 22 | Whitlock | jules
+Douglas Pritchard | 1925 | 2002 | 77 | Pritchard |
+Edith Weller | 1918 | 1997 | 79 | Weller |
+Harold Mercer | 1921 | 1986 | 65 | Mercer |
+Agnes McKinney | 1904 | 1978 | 74 | McKinney |
+Todd Sparrow | 2028 | 2053 | 25 | Sparrow |
+</script>
+
+<!-- BOT LINKS: Paste the bot's full URL after the corresponding pipe when it is released.
+     Leave blank for the shared unavailable page. -->
+<script type="text/plain" id="bot-links">
+frankie |
+margie |
+jules |
+kal |
+</script>
+
+<!-- OBITUARY TEXT: One blank line between paragraphs. -->
+<script type="text/plain" id="obituary-frankie">
+It is with heavy hearts that we share the passing of our dear Frankie, better known to many of you as Vox.
+
+Some of us remember him as a little boy running around the halls of the orphanage. Others knew him as the young man with far too many piercings and a knack for getting himself into trouble. Frankie was never particularly good at staying out of mischief, but anyone who knew him knew his heart was in the right place.
+
+He gave his time to our local soup kitchens and cared deeply for the community that raised him. Beneath that tough exterior was a genuinely kind young man.
+
+Frankie may not have had a family in the traditional sense, but we hope he knew how many people considered him part of theirs.
+
+He leaves behind his beloved partner, his many friends, and those of us at the orphanage who had the privilege of watching him grow into the man he became.
+
+Our hearts are with everyone who loved him, especially the person with whom he had hoped to share his life.
+
+Twenty-six years was not nearly enough.
+
+Rest easy, kid. We'll miss you.
+</script>
+<script type="text/plain" id="obituary-margie">
+It is with profound sadness that we announce the passing of our beloved daughter, Margaret, following a prolonged illness.
+
+Margaret was an accomplished student and a dedicated member of her high school cheerleading squad. She was a soft-spoken, thoughtful young woman, and we were immensely proud of everything she achieved.
+
+When Margaret became ill during her senior year of high school, much of the future she had worked so hard toward was put on hold. Despite the difficulties of the years that followed, she remained remarkably gentle and considerate of those around her.
+
+She found great comfort in music and was rarely without her iPod. We will forever cherish the afternoons spent beside her, listening to whatever song she had decided was her favorite that week.
+
+There were so many things we had hoped to see our daughter accomplish. Now, we find ourselves wishing for nothing more than another ordinary day with her.
+
+We extend our sincerest gratitude to the staff of Coal Ridge General Hospital, as well as the friends and family who remained by Margaret's side throughout her illness.
+
+You have always been enough, sweetheart.
+
+Rest peacefully.
+</script>
+<script type="text/plain" id="obituary-jules">
+It is with profound sorrow and immeasurable pride that we announce the passing of our beloved daughter, Julia Whitlock, who gave her life saving a young camper during the tragic fire at Little Bear Retreat.
+
+Known affectionately as Jules, Julia spent her summers helping make our family retreat a place of laughter, friendship, and lasting memories. Her easygoing nature and infectious sense of humor endeared her to campers and fellow counselors alike.
+
+Julia took her responsibilities as a counselor to heart. The safety and happiness of the children entrusted to her care were always of the utmost importance to her.
+
+In her final moments, Julia demonstrated a courage that words cannot adequately express. She put the life of another before her own, and because of her selflessness, a child was able to return home to their family.
+
+Though no parent should ever have to endure the loss of a child, we take comfort in knowing that our daughter left this world a hero. We could not be prouder of the extraordinary young woman she became.
+
+We extend our deepest gratitude to the emergency responders and the Coal Ridge community for their overwhelming kindness and support.
+
+Julia's memory will forever remain a part of Little Bear Retreat. We are committed to carrying forward the love, dedication, and spirit she brought to every summer spent here.
+
+Our beautiful girl. Our greatest pride. Our hero.
+
+May you rest peacefully.
+</script>
+<script type="text/plain" id="obituary-kal">
+The Park family announces with sadness the unexpected passing of Kal Park on November 7, 2004, following a motor vehicle accident.
+
+A lifelong resident of Coal Ridge, Kal spent several years assisting with the family grocery business before pursuing other employment.
+
+Kal was a quiet and reserved individual who enjoyed spending time independently.
+
+Kal is survived by both parents and will be remembered by family, friends, and those who knew Kal through the family business.
+
+The Park family extends its appreciation to those who have offered their condolences during this difficult time and kindly requests privacy as they grieve.
+</script>
+<script>
+"use strict";
+const CURRENT_YEAR = 2026;
+const profiles = {
+  frankie:{photo:"images/frankie.png",alt:"Frankie Price smiling while volunteering at a soup kitchen",credit:"Submitted by his friends and the staff of the Coal Ridge orphanage."},
+  margie:{photo:"images/margie.webp",alt:"Margaret Thompson holding her diploma outside her school",credit:"Submitted by the Thompson family."},
+  jules:{photo:"images/jules.png",alt:"Julia Whitlock making friendship bracelets at Little Bear Retreat",credit:"Submitted by the Whitlock family."},
+  kal:{photo:"images/kal.png",alt:"Kal Park stocking shelves at Park's Grocery",credit:"Submitted by the Park family."}
+};
+const ranges = [
+  ["2026","2026"],["2025","2025"],["2020-2024","2020–2024"],["2010-2019","2010–2019"],["2000-2009","2000–2009"],["before-2000","Before 2000"]
+];
+const readText = id => document.getElementById(id).textContent.trim();
+const parseRecords = text => text.split(/\r?\n/).filter(line=>line.trim()&&!line.trim().startsWith("#")).map(line=>{
+  const [name,birth,death,age,surname,id=""]=line.split("|").map(s=>s.trim());
+  return {name,birth:Number(birth),death:Number(death),age:age?Number(age):Number(death)-Number(birth),surname:surname||name.split(" ").pop(),id};
+});
+const records = parseRecords(readText("memorial-records"));
+const botLinks = Object.fromEntries(readText("bot-links").split(/\r?\n/).filter(Boolean).map(line=>{const [id,...url]=line.split("|");return [id.trim(),url.join("|").trim()]}));
+const params = new URLSearchParams(location.search);
+const html = v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const url = (values={})=>{
+  const p=new URLSearchParams();
+  Object.entries(values).forEach(([k,v])=>{if(v!==undefined&&v!==null&&String(v)!=="")p.set(k,String(v))});
+  return "index.html"+(p.size?"?"+p.toString():"");
+};
+const archiveUrl = overrides => url({view:"archive",q:params.get("q"),year:params.get("year"),letter:params.get("letter"),sort:params.get("sort"),...overrides});
+const normalize = s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const compareNames=(a,b)=>a.surname.localeCompare(b.surname,"en",{sensitivity:"base"})||a.name.localeCompare(b.name,"en",{sensitivity:"base"});
+const dateText=r=>r.birth+"–"+r.death+" · Age "+r.age;
+const matchYear=(r,y)=>{
+  if(!y)return true;
+  if(y==="before-2000")return r.death<2000;
+  if(/^\d{4}-\d{4}$/.test(y)){const [start,end]=y.split("-").map(Number);return r.death>=start&&r.death<=end;}
+  return r.death===Number(y);
+};
+const filteredRecords=(items,{q="",year="",letter=""}={})=>{
+  const terms=normalize(q).split(/\s+/).filter(Boolean);
+  return items.filter(r=>terms.every(t=>normalize(r.name+" "+r.surname).includes(t))&&matchYear(r,year)&&(!letter||normalize(r.surname).startsWith(normalize(letter))));
+};
+const portraitIcon = '<svg class="silhouette" viewBox="0 0 44 53" aria-hidden="true"><ellipse cx="22" cy="16" rx="10" ry="12" fill="currentColor"/><path d="M3 51V44C3 33 11 29 22 29S41 33 41 44V51Z" fill="currentColor"/></svg>';
+const bannerSprig = '<svg class="banner-sprig" viewBox="0 0 110 150" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 145 Q49 100 76 9 M27 122 Q3 116 0 92 Q22 94 27 122 M44 95 Q17 81 21 56 Q43 61 44 95 M59 63 Q35 49 43 26 Q64 35 59 63 M70 33 Q55 16 63 0 Q80 14 70 33 M24 127 Q61 128 72 104 Q45 104 24 127 M40 99 Q82 97 92 66 Q60 72 40 99 M57 66 Q94 65 108 35 Q73 40 57 66 M70 35 Q96 28 99 6 Q80 13 70 35"/></svg>';
+function yearOptions(selected){
+  const years=[...new Set(records.map(r=>r.death))].sort((a,b)=>b-a);
+  const rangesHtml=ranges.filter(([v])=>v.includes("-")).map(([v,label])=>'<option value="'+html(v)+'"'+(selected===v?" selected":"")+'>'+html(label)+'</option>').join("");
+  return '<option value="">All years</option>'+years.map(y=>'<option value="'+y+'"'+(String(y)===selected?" selected":"")+'>'+y+'</option>').join("")+'<optgroup label="Year ranges">'+rangesHtml+'</optgroup>';
+}
+function searchForm(q="",year=""){
+  return '<form class="search-box" action="index.html" method="get"><input type="hidden" name="view" value="archive"><div class="field"><label for="name-search">Search by name</label><input id="name-search" name="q" type="search" placeholder="Enter a name..." value="'+html(q)+'"></div><div class="field field-year"><label for="year-search">Year of passing</label><select id="year-search" name="year">'+yearOptions(year)+'</select></div><button class="primary-button" type="submit">Search</button></form>';
+}
+function sidebar(active=""){
+  return '<aside class="sidebar"><h2>Memorial Archive</h2><ul><li><a href="'+url({view:"archive"})+'"'+(!active&&params.get("view")==="archive"&&!params.get("q")&&!params.get("letter")?' aria-current="page"':"")+'>Browse all records</a></li>'+ranges.map(([v,label])=>'<li><a href="'+url({view:"archive",year:v})+'"'+(active===v?' aria-current="page"':"")+'>'+html(label)+' <span aria-hidden="true">›</span></a></li>').join("")+'</ul></aside>';
+}
+function recordHref(r){
+  if(r.id&&profiles[r.id])return url({record:r.id,return:location.search||"home"});
+  return url({view:"unavailable",from:"record",return:location.search||"home"});
+}
+function recordRow(r){
+  const href=html(recordHref(r));
+  return '<li class="record">'+portraitIcon+'<div><a class="record-name" href="'+href+'">'+html(r.name)+'</a><span class="record-meta">'+html(dateText(r))+'</span></div><a class="record-link" href="'+href+'" aria-label="View obituary for '+html(r.name)+'">View obituary ›</a></li>';
+}
+function group(title,items){return '<section class="archive-result-group"><h3 class="group-title">'+html(title)+'</h3><ul class="record-list">'+items.map(recordRow).join("")+'</ul></section>';}
+function home(){
+  document.getElementById("nav-home").setAttribute("aria-current","page");
+  const recent=records.filter(r=>r.death===CURRENT_YEAR||r.death===CURRENT_YEAR-1);
+  const groups=[CURRENT_YEAR,CURRENT_YEAR-1].map(y=>group(y,recent.filter(r=>r.death===y))).join("");
+  return '<section class="welcome">'+bannerSprig+'<h1>In Loving Memory</h1><p>Remembering the lives and stories of Coal Ridge.</p></section>'+searchForm()+'<div class="directory"><section><h2 class="section-heading">Obituaries &amp; Memorials</h2>'+groups+'</section>'+sidebar()+'</div>';
+}
+function archive(){
+  document.getElementById("nav-archive").setAttribute("aria-current","page");
+  document.title="Memorial Archive | Coal Ridge Memorials";
+  const q=params.get("q")||"",year=params.get("year")||"",letter=(params.get("letter")||"").toUpperCase(),sort=params.get("sort")||"name";
+  const items=filteredRecords(records,{q,year,letter});
+  items.sort(sort==="newest"?(a,b)=>b.death-a.death||compareNames(a,b):sort==="oldest"?(a,b)=>a.death-b.death||compareNames(a,b):compareNames);
+  const letters=["All",..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(l=>'<a href="'+html(archiveUrl({letter:l==="All"?"":l}))+'"'+((l==="All"?!letter:letter===l)?' aria-current="page"':"")+'>'+l+'</a>').join("");
+  const controls='<div class="archive-controls"><nav class="az" aria-label="Browse by surname">'+letters+'</nav><div class="archive-meta"><span>'+items.length+' record'+(items.length===1?"":"s")+'</span><div class="sort-control"><label for="sort">Sort by</label><select id="sort"><option value="name"'+(sort==="name"?" selected":"")+'>Surname A–Z</option><option value="newest"'+(sort==="newest"?" selected":"")+'>Newest first</option><option value="oldest"'+(sort==="oldest"?" selected":"")+'>Oldest first</option></select></div></div></div>';
+  let groups="";
+  if(!items.length)groups='<div class="list-empty"><p>No memorials were found matching your search.</p><a href="'+url({view:"archive"})+'">Clear search and filters</a></div>';
+  else {
+    const grouped=new Map();
+    items.forEach(r=>{const k=sort==="name"?r.surname[0].toUpperCase():r.death;if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push(r);});
+    groups=[...grouped.entries()].map(([k,v])=>group(k,v)).join("");
+  }
+  return '<section class="welcome">'+bannerSprig+'<h1>Memorial Archive</h1><p>Browse the community’s memorial records.</p></section>'+searchForm(q,year)+'<div class="directory"><section><h2 class="section-heading">Archived Memorials</h2>'+controls+groups+'</section>'+sidebar(year)+'</div>';
+}
+function validBotUrl(value){try{const u=new URL(value);return u.protocol==="https:"?u.href:""}catch{return ""}}
+function previousDirectory(){
+  const value=params.get("return");
+  if(value==="home")return "index.html";
+  if(value&&value.startsWith("?")){
+    const p=new URLSearchParams(value);
+    if(p.get("view")==="archive")return url({view:"archive",q:p.get("q"),year:p.get("year"),letter:p.get("letter"),sort:p.get("sort")});
+  }
+  return url({view:"archive"});
+}
+function memorial(id){
+  const r=records.find(x=>x.id===id),profile=profiles[id];
+  if(!r||!profile)return unavailable();
+  document.getElementById("nav-archive").setAttribute("aria-current","page");
+  document.title=r.name+" | Coal Ridge Memorials";
+  const bot=validBotUrl(botLinks[id]);
+  const botHref=bot||url({view:"unavailable",from:"character",record:id,return:params.get("return")});
+  const paragraphs=readText("obituary-"+id).split(/\n\s*\n/).map(p=>'<p>'+html(p)+'</p>').join("");
+  return '<div class="memorial-wrap"><a class="back-link" href="'+html(previousDirectory())+'">← Return to the memorial archive</a><article class="memorial"><div class="memorial-top">In Memory of</div><header class="memorial-heading"><h1><a href="'+html(botHref)+'"'+(bot?' target="_blank" rel="noopener noreferrer"':"")+'>'+html(r.name)+'</a></h1><p>'+html(dateText(r))+'</p></header><div class="memorial-body"><img class="memorial-photo" src="'+html(profile.photo)+'" alt="'+html(profile.alt)+'" width="172" height="215">'+paragraphs+'</div><footer class="memorial-credit"><p>'+html(profile.credit)+'</p><span>Coal Ridge, Ohio</span></footer></article></div>';
+}
+function unavailable(){
+  document.title="Page temporarily unavailable | Coal Ridge Memorials";
+  let back=previousDirectory();
+  if(params.get("from")==="character"&&profiles[params.get("record")])back=url({record:params.get("record"),return:params.get("return")});
+  if(params.get("from")==="contact")back="index.html";
+  return '<section class="error-page"><h1>Page temporarily unavailable</h1><p>We’re sorry. This page cannot be loaded at this time. Please try again later.</p><a href="'+html(back)+'">← Return to previous page</a></section>';
+}
+const app=document.getElementById("app");
+const view=params.get("view");
+app.innerHTML=view==="unavailable"?unavailable():params.has("record")?memorial(params.get("record")):view==="archive"?archive():home();
+const sortSelect=document.getElementById("sort");
+if(sortSelect)sortSelect.addEventListener("change",()=>{location.href=archiveUrl({sort:sortSelect.value})});
+</script>
+</body>
+</html>
